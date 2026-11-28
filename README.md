@@ -76,7 +76,7 @@ https://dev.mysql.com/downloads/
 
 https://git-scm.com/install/windows ou /linux para linux ou /mac para macOS
 
-Para clonar o repositório presente no GitHub utilize o seguinte comando na pasta onde deseja armazenar o projeto `git clone <<url>>`
+Para clonar o repositório presente no GitHub utilize o seguinte comando na pasta onde deseja armazenar o projeto `git clone https://github.com/SamuelFATEC/API-Fitinity.git`
 
 Em seguida abra o prompt de comando na pasta e insira o comando npm install para baixar as dependências do projeto.
 
