@@ -54,7 +54,7 @@ Para executar este projeto é necessário ter instalado em seu computador as seg
 
 **Git e GitHub**: 2.40
 
-**Swagger**: OpenAPI 3.0
+**Swagger**: swagger-ui-express ^5.0.1 + swagger-jsdoc ^6.3.0
 
 **Sequelize**: ^6.37.7
 
