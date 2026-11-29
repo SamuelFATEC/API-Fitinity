@@ -16,6 +16,11 @@
     "jsonwebtoken": "^9.0.3",
     "mysql2": "^3.24.6",
     "sequelize": "^6.37.7",
-    "multer": "2.5.0"
-  }
+    "multer": "2.5.0",
+    "swagger-ui-express": "^5.0.1",
+    "swagger-jsdoc": "^6.3.0"
+  },
+  "overrides":{
+      "glob": "^14.0.2"
+    }
 }
