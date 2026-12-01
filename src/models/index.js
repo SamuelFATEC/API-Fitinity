@@ -39,14 +39,14 @@ Comment.belongsTo(User, {
     as: 'post',
 });
 
-User.belongsToMany(User, {
+User.belongsToMany(Post, {
     through: Like,
     as: 'likedPosts',
     foreignKey: 'user_id',
     otherKey: 'post_id',
 });
 
-User.belongsToMany(User, {
+Post.belongsToMany(User, {
     through: Like,
     as: 'likers',
     foreignKey: 'post_id',
