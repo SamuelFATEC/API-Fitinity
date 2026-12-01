@@ -1,11 +1,14 @@
 const express = require('express');
 const routes = require('./routes');
 const errorMiddleware = require('./middlewares/error.middleware');
+const path = require('path');
 
 const app = express();
 
 // Middlewares globais
 app.use(express.json());
+
+app.use('/uploads', express.static(path.resolve(__dirname, '../uploads')));
 
 // Rotas da API
 app.use('/api', routes);

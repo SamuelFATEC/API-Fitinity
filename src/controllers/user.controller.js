@@ -64,6 +64,42 @@ class UserController {
             return next(error);
         }
     }
+
+    async uploadAvatar(req, res, next) {
+        try{
+            if (!req.user || !req.user.id) {
+                return res.status(401).json({erro: 'Usuário não encontrado'});
+            }
+
+            if(!req.file) {
+                return res.status(400).json({erro: 'Envie um arquivo de imagem no campo Avatar.'});
+            }
+
+            const avatarUrl = `/uploads/avatars/${req.file.filename}`;
+            const userAtualizado = await userService.atualizarAvatar(req.user.id, avatarUrl);
+
+            return res.status(200).json({
+                mensagem: 'Foto de perfil atualizada com sucesso!',
+                user: {
+                    id: userAtualizado.id,
+                    name: userAtualizado.name,
+                    email: userAtualizado.email,
+                    avatar_url: userAtualizado.avatar_url,
+                    phone: userAtualizado.phone,
+                    instagram_url: userAtualizado.instagram_url,
+                    linkedin_url: userAtualizado.linkedin_url,
+                    show_email: userAtualizado.show_email,
+                    show_phone: userAtualizado.show_phone,
+                    show_instagram: userAtualizado.show_instagram,
+                    show_linkedin: userAtualizado.show_linkedin,
+                    show_posts: userAtualizado.show_posts
+                }
+            });
+        }
+        catch (error){
+            return next(error);
+        }
+    }
 }
 
 module.exports = new UserController();

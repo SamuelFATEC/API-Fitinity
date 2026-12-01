@@ -58,6 +58,21 @@ class UserService {
             throw error;
         }
     }
+
+    async atualizarAvatar(userId, avatarUrl) {
+        const user = await User.findByPk(userId, {
+            attributes: {exclude: ['password_hash']}
+        });
+
+        if(!user) {
+            const error = new Error('Usuário não encontrado.');
+            error.statusCode = 404;
+            throw error;
+        }
+
+        await user.update({avatar_url: avatarUrl});
+        return user;
+    }
 }
 
 module.exports = new UserService();
