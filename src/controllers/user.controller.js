@@ -34,9 +34,6 @@ class UserController {
             });
         }
         catch(error) {
-            if(error.statusCode){
-                return res.status(error.statusCode).json({erro: error.message});
-            }
             return next(error);
         }
     }
@@ -64,9 +61,6 @@ class UserController {
                 }
             });
         } catch(error) {
-            if(error.statusCode){
-                return res.status(error.statusCode).json({erro: error.message});
-            }
             return next(error);
         }
     }

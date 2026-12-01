@@ -1,7 +1,4 @@
-const bcrypt = require('bcryptjs');
-const jwt = require('jsonwebtoken');
-const { User } = require('../models');
-const { jwtSecret, jwtExpiresIn } = require('../config/auth');
+const authService = require('../services/auth.services');
 
 class AuthController {
 
@@ -10,28 +7,11 @@ class AuthController {
 
             const {name, email, password} = req.body;
 
-            if(!name || !email || !password){
-                return res.status(400).json({ erro: 'Dados incompletos' })
-            }
+            const user = await authService.register({name, email, password});
 
-            if(password.length < 6){
-                return res.status(400).json({ erro: 'Senha precisa ter mais de 6 caracteres' })
-            }
-
-            const userExists = await User.findOne({where: { email } });
-            if(userExists) {
-                return res.status(400).json({ erro: 'E-mail já está em uso.' })
-            }
-
-            const password_hash = await bcrypt.hash(password, 10);
-
-            const newUser = await User.create({ name, email, password_hash})
-            return res.status(201).json({ msg: 'Usuário criado com sucesso', User:{
-                name: newUser.name,
-                email: newUser.email
-            }});
-        } catch (error) {
-            next(error);
+            return res.status(201).json({ msg: 'Usuário criado com sucesso',user});
+        } catch(error) {
+            return next(error);
         }
     }
 
@@ -51,31 +31,11 @@ class AuthController {
     async login(req, res, next) {
         try {
             const {email, password} = req.body;
+            const result = await authService.login({email, password});
 
-            if(!email || !password){
-                return res.status(400).json({ erro: 'Email ou senha não preenchidos' });
-            }
-
-            const user = await User.findOne({where: { email } });
-
-            if(!user) {
-                return res.status(401).json({ erro: 'Credenciais inválidas.' })
-            }
-
-            const passwordValid = await bcrypt.compare(password, user.password_hash)
-
-            if(!passwordValid){
-                return res.status(401).json({ erro: 'Credenciais inválidas.' })
-            }
-            
-            const tokenJWT = jwt.sign({ id: user.id, email: user.email}, jwtSecret, { expiresIn: jwtExpiresIn });
-
-            // TODO: Implementar autenticação e geração do Token JWT
-            return res.status(200).json({ msg: 'Login realizado com sucesso', tokenJWT: tokenJWT, User:{
-                email: user.email
-            } });
-        } catch (error) {
-            next(error);
+            return res.status(200).json({ msg: 'Login realizado com sucesso', tokenJWT: result.tokenJWT, user: result.user} );
+        } catch(error) {
+            return next(error);
         }
     }
 
