@@ -1,5 +1,6 @@
 const express = require('express');
 const routes = require('./routes');
+const errorMiddleware = require('./middlewares/error.middleware');
 
 const app = express();
 
@@ -26,9 +27,10 @@ app.use((err, req, res, next) => {
         });
     }
 
-    return res.status(err.status || 500).json({
-        erro: err.message || 'Erro interno no servidor.'
-    });
+    return next(err);
 });
+
+// Middleware global de erro
+app.use(errorMiddleware);
 
 module.exports = app;
