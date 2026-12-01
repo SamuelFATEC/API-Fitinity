@@ -2,7 +2,7 @@ const { DataTypes } = require('sequelize');
 const sequelize = require('../config/database');
 
 const Favorite = sequelize.define('Favorite',{
-    userId: {
+    user_id: {
         type: DataTypes.INTEGER.UNSIGNED,
         primaryKey: true,
         allowNull: false,
@@ -12,7 +12,7 @@ const Favorite = sequelize.define('Favorite',{
         },
         onDelete: 'CASCADE',
     },
-    postId: {
+    post_id: {
         type: DataTypes.INTEGER.UNSIGNED,
         primaryKey: true,
         allowNull: false,
