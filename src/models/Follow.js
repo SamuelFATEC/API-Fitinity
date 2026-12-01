@@ -1,4 +1,4 @@
-const { DataTypes, literal } = require('sequelize');
+const { DataTypes } = require('sequelize');
 const sequelize = require('../config/database');
 
 const Follow = sequelize.define('Follow',{
@@ -21,11 +21,6 @@ const Follow = sequelize.define('Follow',{
             key: 'id',
         },
         onDelete: 'CASCADE',
-    },
-    createdAt: {
-        type: DataTypes.DATE,
-        allowNull: false,
-        defaultValue: literal('CURRENT_TIMESTAMP'),
     },
 },
 {
