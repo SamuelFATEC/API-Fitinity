@@ -8,7 +8,7 @@ const Post = sequelize.define('Post',{
         primaryKey: true,
         allowNull: false
     },
-    user_id: {
+    userId: {
         type: DataTypes.INTEGER.UNSIGNED,
         allowNull: false,
         references: {
@@ -29,7 +29,7 @@ const Post = sequelize.define('Post',{
         type: DataTypes.TEXT,
         allowNull: false
     },
-    image_url: {
+    imageUrl: {
         type: DataTypes.STRING(2048),
         allowNull: true
     },

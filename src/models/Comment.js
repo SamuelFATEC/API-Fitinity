@@ -8,7 +8,7 @@ const Comment = sequelize.define('Comment',{
         primaryKey: true,
         allowNull: false
     },
-    user_id: {
+    userId: {
         type: DataTypes.INTEGER.UNSIGNED,
         allowNull: false,
         references: {
@@ -17,7 +17,7 @@ const Comment = sequelize.define('Comment',{
         },
         onDelete: 'CASCADE',
     },
-    post_id: {
+    postId: {
         type: DataTypes.INTEGER.UNSIGNED,
         allowNull: false,
         references: {

@@ -19,11 +19,11 @@ const User = sequelize.define('User',{
             isEmail: {msg: 'Formato de e-mail inválido,'}
         }
     },
-    password_hash: {
+    passwordHash: {
         type: DataTypes.STRING(255),
         allowNull: false
     },
-    avatar_url: {
+    avatarUrl: {
         type: DataTypes.STRING(2048),
         allowNull: true
     },
@@ -31,35 +31,35 @@ const User = sequelize.define('User',{
         type: DataTypes.STRING(32),
         allowNull: true
     },
-    instagram_url: {
+    instagramUrl: {
         type: DataTypes.STRING(2048),
         allowNull: true
     },
-    linkedin_url: {
+    linkedinUrl: {
         type: DataTypes.STRING(2048),
         allowNull: true
     },
-    show_email: {
+    showEmail: {
         type: DataTypes.TINYINT,
         allowNull: false,
         defaultValue: 0
     },
-    show_phone: {
+    showPhone: {
         type: DataTypes.TINYINT,
         allowNull: false,
         defaultValue: 0
     },
-    show_instagram: {
+    showInstagram: {
         type: DataTypes.TINYINT,
         allowNull: false,
         defaultValue: 0
     },
-    show_linkedin: {
+    showLinkedin: {
         type: DataTypes.TINYINT,
         allowNull: false,
         defaultValue: 0
     },
-    show_posts: {
+    showPosts: {
         type: DataTypes.TINYINT,
         allowNull: false,
         defaultValue: 1

@@ -2,7 +2,7 @@ const { DataTypes, literal } = require('sequelize');
 const sequelize = require('../config/database');
 
 const Follow = sequelize.define('Follow',{
-    follower_id: {
+    followerId: {
         type: DataTypes.INTEGER.UNSIGNED,
         primaryKey: true,
         allowNull: false,
@@ -12,7 +12,7 @@ const Follow = sequelize.define('Follow',{
         },
         onDelete: 'CASCADE',
     },
-    followed_id: {
+    followedId: {
         type: DataTypes.INTEGER.UNSIGNED,
         primaryKey: true,
         allowNull: false,
