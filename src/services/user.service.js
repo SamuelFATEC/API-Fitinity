@@ -1,4 +1,6 @@
 const {User} = require('../models');
+const path = require('path');
+const fs = require('fs').promises;
 
 class UserService {
     async buscarPerfilPorId(userId) {
@@ -59,6 +61,30 @@ class UserService {
         }
     }
 
+    async apagarArquivoAntigo(avatarUrl) {
+        if (!avatarUrl || typeof avatarUrl !== 'string' || !avatarUrl.startsWith('/uploads/')){
+            return;
+        }
+        
+        const pastaBase = path.resolve(__dirname, '../../uploads');
+        const relativo = avatarUrl.replace(/^\/+/, '');
+        const caminhoArquivo = path.resolve(__dirname, '../../', relativo);
+
+        if(!caminhoArquivo.startsWith(pastaBase + path.sep)) {
+            return;
+        }
+
+        try{
+            await fs.unlink(caminhoArquivo);
+        }
+        catch (err) {
+            if (err.code !== 'ENOENT') {
+                throw err;
+            }
+        }
+    }
+    
+
     async atualizarAvatar(userId, avatarUrl) {
         const user = await User.findByPk(userId, {
             attributes: {exclude: ['password_hash']}
@@ -70,8 +96,52 @@ class UserService {
             throw error;
         }
 
+        const avatarAntigo = user.avatar_url;
+
         await user.update({avatar_url: avatarUrl});
+
+        if (avatarAntigo && avatarAntigo !== avatarUrl) {
+            await this.apagarArquivoAntigo(avatarAntigo);
+        }
+
         return user;
+    }
+
+    async removerAvatar(userId) {
+        const user = await User.findByPk(userId, {
+            attributes: {exclude: ['password_hash']}
+        });
+
+        if(!user) {
+            const error = new Error('Usuário não encontrado.');
+            error.statusCode = 404;
+            throw error;
+        }
+
+        if(!user.avatar_url) {
+            const error = new Error('Usuário não possui foto de perfil para remover.');
+            error.statusCode = 400;
+            throw error;
+        }
+
+        const relativo = user.avatar_url.replace(/^\/+/, '');
+        const caminhoArquivo = path.resolve(__dirname, '../../', relativo);
+        const pastaBase = path.resolve(__dirname, '../../uploads');
+
+        if(caminhoArquivo.startsWith(pastaBase + path.sep)) {
+            try {
+                await fs.unlink(caminhoArquivo);
+            }
+            catch (err) {
+                if (err.code !== 'ENOENT') {
+                    throw err;
+                }
+            }
+        }
+
+        await user.update({avatar_url : null});
+        return user;
+
     }
 }
 

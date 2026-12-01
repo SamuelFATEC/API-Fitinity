@@ -8,5 +8,6 @@ const uploadAvatar = require('../middlewares/upload.middleware');
 router.get('/me', autenticar, (req, res) => userController.me(req, res));
 router.patch('/me', autenticar, (req, res, next) => userController.atualizar(req, res, next));
 router.post('/me/avatar', autenticar, uploadAvatar.single('avatar'),(req, res, next) => userController.uploadAvatar(req, res, next));
+router.delete('/me/avatar', autenticar, (req, res, next) => userController.removerAvatar(req, res, next));
 
 module.exports = router;
