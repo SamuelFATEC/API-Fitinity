@@ -1,8 +1,8 @@
 const express = require('express');
 const runSchema = require('./config/runSchema');
 const sequelize = require('./config/database');
+const app = require('../src/app');
 
-const app = express();
 const PORT = process.env.PORT || 3000;
 
 async function startServer() {
