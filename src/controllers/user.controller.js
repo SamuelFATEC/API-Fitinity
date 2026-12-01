@@ -65,10 +65,27 @@ class UserController {
         }
     }
 
+    async excluir(req, res, next){
+        try {
+            if (!req.user || !req.user.id) {
+                return res.status(401).json({erro: 'Usuário não autenticado'});
+            }
+
+            await userService.excluirUsuario(req.user.id);
+
+            return res.status(200).json({
+                mensagem: 'Usuário excluído com sucesso!'
+            });
+        }
+        catch (error) {
+            return next(error);
+        }
+    }
+
     async uploadAvatar(req, res, next) {
         try{
             if (!req.user || !req.user.id) {
-                return res.status(401).json({erro: 'Usuário não encontrado'});
+                return res.status(401).json({erro: 'Usuário não autenticado'});
             }
 
             if(!req.file) {

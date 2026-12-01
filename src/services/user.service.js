@@ -61,6 +61,28 @@ class UserService {
         }
     }
 
+    async excluirUsuario(userId) {
+        const user = await User.findByPk(userId, {
+            attributes: {exclude: ['password_hash']}
+        });
+
+        if(!user) {
+            const error = new Error('Usuário não encontrado.');
+            error.statusCode = 404;
+            throw error;
+        }
+
+        const avatarAntigo = user.avatarUrl;
+
+        await user.destroy();
+
+        if (avatarAntigo) {
+            await this.apagarArquivoAntigo(avatarAntigo);
+        }
+
+        return {id: userId};
+    }
+
     async apagarArquivoAntigo(avatarUrl) {
         if (!avatarUrl || typeof avatarUrl !== 'string' || !avatarUrl.startsWith('/uploads/')){
             return;
