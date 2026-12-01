@@ -1,5 +1,5 @@
 function fail(status, message) {
-    throw Object.assign(new Error(message), { status });
+    throw Object.assign(new Error(message), { statusCode: status });
 }
 
 function id(value) {

@@ -17,7 +17,7 @@ const upload = multer({
     fileFilter(req, file, callback) {
         const extension = path.extname(file.originalname).toLowerCase();
         if (!extensions[file.mimetype]?.includes(extension)) {
-            return callback(Object.assign(new Error('Envie uma imagem JPEG, PNG ou WebP.'), { status: 400 }));
+            return callback(Object.assign(new Error('Envie uma imagem JPEG, PNG ou WebP.'), { statusCode: 400 }));
         }
         callback(null, true);
     }
@@ -26,7 +26,7 @@ const upload = multer({
 function receive(req, res, next) {
     upload(req, res, error => {
         if (error instanceof multer.MulterError) {
-            error.status = error.code === 'LIMIT_FILE_SIZE' ? 413 : 400;
+            error.statusCode = error.code === 'LIMIT_FILE_SIZE' ? 413 : 400;
         }
         next(error);
     });
