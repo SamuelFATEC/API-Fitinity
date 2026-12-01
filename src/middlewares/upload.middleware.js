@@ -30,7 +30,7 @@ const uploadAvatar = multer({
     storage,
     fileFilter,
     limits: {
-        fileSize: 2 * 1024 * 1024 // 2MB de tamanho máximo
+        fileSize: 2 * 1024 * 1024 // 2 MB de tamanho máximo
     }
 });
 
