@@ -98,4 +98,4 @@ JWT_SECRET: Secret do JWT para criptografar a senha, recomendo utilizar este sit
 
 ## Execução ##
 
-Para inicializar a API, certifique-se primeiro de que o banco de dados esteja em execução, após isso execute o seguinte comando `node server.js`. Desse modo o projeto deverá ser executado e estar rodando na porta selecionada, também será exibida uma mensagem mostrando em qual endereço o servidor está rodando e qual o endereço da documentação, ou em caso de erros será exibida uma mensagem de erro com os detalhes do erro.
+Para inicializar a API, certifique-se primeiro de que o banco de dados esteja em execução, após isso execute o seguinte comando `npm start`. Desse modo o projeto deverá ser executado e estar rodando na porta selecionada, também será exibida uma mensagem mostrando em qual endereço o servidor está rodando e qual o endereço da documentação, ou em caso de erros será exibida uma mensagem de erro com os detalhes do erro.
