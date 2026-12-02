@@ -27,8 +27,11 @@ async function ownComment(postId, userId, commentId) {
     const comment = await Comment.findOne({
         where: { id: id(commentId), post_id: post.id }
     });
+
     if (!comment) fail(404, 'Comentário não encontrado.');
-    if (comment.user_id !== userId) fail(403, 'O comentário pertence a outro usuário.');
+    if (Number(comment.user_id) !== Number(userId)) {
+        fail(403, 'O comentário pertence a outro usuário.');
+    }
     return comment;
 }
 
