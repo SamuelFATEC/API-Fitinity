@@ -15,6 +15,7 @@ async function startServer() {
 
         app.listen(PORT, () => {
             console.log(`Servidor rodando na porta ${PORT}`);
+            console.log(`Documentação em: http://localhost:3000/api-docs/`)
         });
     }
     catch (err) {
